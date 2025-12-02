@@ -1,4 +1,6 @@
-import { Checkbox } from './components/ui/checkbox'
+import { Fragment } from 'react'
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
+import { CheckIcon } from "lucide-react"
 
 function App() {
   const items = [
@@ -217,24 +219,25 @@ function App() {
   ]
 
   return (
-    <form className="h-full">
+    <form>
       <div className="grid grid-cols-2">
         <div className="w-full overflow-y-auto rounded-xl border bg-white h-[370px]">
-          <div className="flex flex-col">
-            {items.map((item, index) => (
-              <div
-                key={item.id}
-                className={`flex items-center gap-3 px-4 py-3 ${index !== items.length - 1 ? "border-b" : ""}`}
-              >
-                <Checkbox
-                  onCheckedChange={console.log}
-                  className="size-4 shrink-0"
-                  style={{top: 0}}
-                />
-                {item.label}
+          {items.map(item => (
+            <Fragment key={item.id}>
+              <div>
+                <CheckboxPrimitive.Root
+                  data-slot="checkbox"
+                  className="border size-4"
+                >
+                  <CheckboxPrimitive.Indicator
+                    data-slot="checkbox-indicator"
+                  >
+                    <CheckIcon className="size-3.5" />
+                  </CheckboxPrimitive.Indicator>
+                </CheckboxPrimitive.Root>
               </div>
-            ))}
-          </div>
+            </Fragment>
+          ))}
         </div>
       </div>
     </form>
