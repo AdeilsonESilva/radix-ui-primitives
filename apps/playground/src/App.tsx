@@ -219,28 +219,31 @@ function App() {
   ]
 
   return (
-    <form>
-      <div className="grid grid-cols-2">
-        <div className="w-full overflow-y-auto rounded-xl border bg-white h-[370px]">
-          {items.map(item => (
-            <Fragment key={item.id}>
-              <div>
-                <CheckboxPrimitive.Root
-                  data-slot="checkbox"
-                  className="border size-4"
-                >
-                  <CheckboxPrimitive.Indicator
-                    data-slot="checkbox-indicator"
+    <div className='p-4'>
+      <form>
+        <div className="w-1/2 overflow-y-auto h-[370px]">
+          <div className="flex flex-col">
+            {items.map(item => (
+              <Fragment key={item.id}>
+                <div className='flex'>
+                  <CheckboxPrimitive.Root
+                    data-slot="checkbox"
+                    className="border size-4"
                   >
-                    <CheckIcon className="size-3.5" />
-                  </CheckboxPrimitive.Indicator>
-                </CheckboxPrimitive.Root>
-              </div>
-            </Fragment>
-          ))}
+                    <CheckboxPrimitive.Indicator
+                      data-slot="checkbox-indicator"
+                    >
+                      <CheckIcon className="size-3.5" />
+                    </CheckboxPrimitive.Indicator>
+                  </CheckboxPrimitive.Root>
+                  {item.label}
+                </div>
+              </Fragment>
+            ))}
+          </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </div>
   )
 }
 
