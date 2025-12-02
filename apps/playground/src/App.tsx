@@ -219,24 +219,29 @@ function App() {
   ]
 
   return (
-    <div className='p-4'>
+    <div style={{ padding: "16px" }}>
       <form>
-        <div className="w-1/2 overflow-y-auto h-[370px]">
-          <div className="flex flex-col">
-            {items.map(item => (
+        <div style={{ width: "50%", overflowY: "auto", height: "370px" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {items.map((item) => (
               <Fragment key={item.id}>
-                <div className='flex'>
+                {/*-----> comment the line below */}
+                <div style={{ display: "flex", color: "black" }}>
                   <CheckboxPrimitive.Root
                     data-slot="checkbox"
-                    className="border size-4"
+                    style={{
+                      borderWidth: "1px",
+                      borderStyle: "solid",
+                      width: "20px",
+                      height: "20px",
+                    }}
                   >
-                    <CheckboxPrimitive.Indicator
-                      data-slot="checkbox-indicator"
-                    >
-                      <CheckIcon className="size-3.5" />
+                    <CheckboxPrimitive.Indicator data-slot="checkbox-indicator">
+                      <CheckIcon style={{ width: "12px", height: "12px" }} />
                     </CheckboxPrimitive.Indicator>
                   </CheckboxPrimitive.Root>
                   {item.label}
+                  {/*-----> comment the line below */}
                 </div>
               </Fragment>
             ))}
